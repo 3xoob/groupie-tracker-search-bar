@@ -1,0 +1,144 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to right, gray, lightgray);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #333;
+    color: #fff;
+    width: 100%;
+    padding: 20px 0;
+    text-align: center;
+    font-size: 24px;
+}
+
+.search-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 20px;
+    position: relative;
+}
+
+#searchBar {
+    width: calc(100% - 120px); /* Adjusted width to accommodate the button */
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    display: inline-block;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    background-color: #333;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+    display: inline-block;
+    margin-left: 10px;
+    cursor: pointer;
+
+}
+
+button:hover {
+    background-color: #555;
+}
+
+#suggestions {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    max-height: 200px;
+    overflow-y: auto;
+    position: absolute;
+    top: 40px;
+    width: calc(100% - 120px); /* Adjusted width to accommodate the button */
+    z-index: 1;
+}
+
+#suggestions div {
+    padding: 10px;
+    cursor: pointer;
+}
+
+#suggestions div:hover {
+    background-color: #f0f0f0;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.artist-container {
+    background-color: white;
+    margin: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+    max-width: 220px; /* Adjust the max-width of the container */
+}
+
+.artist-container img {
+    max-width: 100%; /* Set the max-width of the image to ensure it fits */
+    height: auto;
+    display: block;
+    transition: opacity 0.3s ease;
+}
+
+.artist-container .artist-name {
+    display: inline-block;
+    color: black;
+    padding: 10px;
+    font-size: 16px; /* Adjusted font size */
+    font-weight: bold;
+    text-align: center;
+    background-color: #fff;
+    width: 100%;
+    white-space: normal; /* Allow text to wrap */
+    overflow: hidden;
+    text-overflow: ellipsis; /* Show ellipsis if text overflows */
+}
+
+.artist-container:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.artist-container:hover img {
+    opacity: 0.9;
+}
+
+footer {
+    background-color: #333;
+    color: #fff;
+    width: 100%;
+    padding: 10px 0;
+    text-align: center;
+    font-size: 16px;
+    position: relative;
+    bottom: 0;
+}
+
+@media (min-width: 400px) {
+    .artist-container {
+        max-width: 300px; /* Adjust the max-width for larger screens */
+    }
+}

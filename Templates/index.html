@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./Templates/index.css">
+    <title>Groupie Tracker</title>
+</head>
+<body>
+    <header>Groupie Tracker</header>
+    <div class="search-container">
+        <form action="/search" method="GET">
+            <input type="text" id="searchBar" name="query" placeholder="Search..." oninput="showSuggestions(this.value)">
+            <button type="submit">Search</button>
+        </form>
+        <div id="suggestions"></div>
+    </div>
+    <main>
+        {{range .}}
+        <div class="artist-container">
+            <a href="/view?id={{.ID}}">
+                <img src="{{.Image}}" alt="{{.Name}}">
+                <div class="artist-name">{{.Name}}</div>
+            </a>
+        </div>
+        {{end}}
+    </main>
+    <footer>Thank you</footer>
+    <script>
+        function showSuggestions(value) {
+            if (value.length == 0) {
+                document.getElementById("suggestions").innerHTML = "";
+                return;
+            }
+            fetch(`/suggestions?query=${value}`)
+                .then(response => response.json())
+                .then(data => {
+                    let suggestions = data.map(s => `<div>${s.Name} - ${s.Type}</div>`).join('');
+                    document.getElementById("suggestions").innerHTML = suggestions;
+                });
+        }
+    </script>
+</body>
+</html>

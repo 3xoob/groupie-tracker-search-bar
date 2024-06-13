@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Band Profile</title>
+    <link rel="stylesheet" href="./Templates/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="creation-date">
+            <p>Creation Date: {{ .CreationDate }}</p>
+            <p>First Album: {{ .FirstAlbum }}</p>
+        </div>
+        <div class="Image"> <img class="BandImage" src="{{ .Image }}" alt="Band Image"> </div>
+        <div class="text-container">
+            <h1 class="Name">{{ .Name }}</h1>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>Members:</h2>
+        <div class="list-container">
+            
+            <ul>
+                {{ range .Members }}
+                <li>{{ . }}</li>
+                {{ end }}
+            </ul>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>Locations and Dates:</h2>
+        <div class="list-container">
+            {{ range $location, $dates := .RelationForArtist }}
+                <div class="list-item">
+                    <h3>{{ $location }}</h3>
+                    <ul>
+                        {{ range $dates }}
+                        <li>{{ . }}</li>
+                        {{ end }}
+                    </ul>
+                </div>
+            {{ end }}
+        </div>
+    </div>
+    
+</body>
+</html>
