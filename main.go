@@ -51,11 +51,6 @@ type Relation struct {
 	} `json:"index"`
 }
 
-type Suggestion struct {
-	Name string `json:"name"`
-	Type string `json:"type"`
-}
-
 var AllArtists []Artists
 
 func init() {
@@ -99,23 +94,24 @@ func init() {
 }
 
 func main() {
-	http.HandleFunc("/", mainHandler)
-	http.HandleFunc("/view", viewHandler)
+	http.HandleFunc("/", mainhandler)
+	http.HandleFunc("/view", viewhandler)
 	http.HandleFunc("/search", searchHandler)
-	http.HandleFunc("/suggestions", suggestionHandler)
 	http.Handle("/Templates/", http.StripPrefix("/Templates/", http.FileServer(http.Dir("Templates"))))
-	openBrowser("http://localhost:1221")
+	openbrowser("http://localhost:1221")
 	fmt.Println("Starting server on http://localhost:1221/")
 	log.Fatal(http.ListenAndServe(":1221", nil))
 }
 
-func mainHandler(w http.ResponseWriter, r *http.Request) {
+func mainhandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
+		// error 404
 		ErrorHandler(w, r, http.StatusNotFound, "")
 		return
 	}
 	tmpl, err := template.ParseFiles("Templates/index.html")
 	if err != nil {
+		// error 500
 		ErrorHandler(w, r, http.StatusInternalServerError, "")
 		fmt.Printf("err: %v\n", err)
 		return
@@ -123,7 +119,7 @@ func mainHandler(w http.ResponseWriter, r *http.Request) {
 	tmpl.Execute(w, AllArtists)
 }
 
-func viewHandler(w http.ResponseWriter, r *http.Request) {
+func viewhandler(w http.ResponseWriter, r *http.Request) {
 	id := r.URL.Query().Get("id")
 	num, err := strconv.Atoi(id)
 	if err != nil {
@@ -131,11 +127,13 @@ func viewHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if num < 1 || num > len(AllArtists) {
+		// error 400 bad request
 		ErrorHandler(w, r, http.StatusBadRequest, "")
 		return
 	}
 	tmpl, err := template.ParseFiles("Templates/view.html")
 	if err != nil {
+		// error 500 internal server error
 		ErrorHandler(w, r, http.StatusInternalServerError, "")
 		fmt.Printf("err: %v\n", err)
 		return
@@ -144,51 +142,61 @@ func viewHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func searchHandler(w http.ResponseWriter, r *http.Request) {
-	query := r.URL.Query().Get("query")
-	var results []Artists
-	for _, artist := range AllArtists {
-		if strings.Contains(strings.ToLower(artist.Name), strings.ToLower(query)) {
-			results = append(results, artist)
+	if r.Method != http.MethodPost {
+		ErrorHandler(w, r, http.StatusMethodNotAllowed, "")
+		return
+	}
+	searchQuery := r.FormValue("theArtist")
+	arr := []string{" -Location", " -Name", " -Member", " -First Album", " -Creation Date"}
+	for _, v := range arr {
+		if strings.HasSuffix(searchQuery, v) {
+			searchQuery = strings.TrimSuffix(searchQuery, v)
 		}
 	}
+
+	var results []Artists
+	uniqueArtists := make(map[int]bool) // Map to track unique artist IDs
+
+	for _, artist := range AllArtists {
+		if uniqueArtists[artist.ID] {
+			continue // Skip if already added
+		}
+		if strings.Contains(strings.ToLower(artist.Name), strings.ToLower(searchQuery)) ||
+			strings.Contains(strings.ToLower(artist.FirstAlbum), strings.ToLower(searchQuery)) ||
+			strings.Contains(strings.ToLower(strconv.Itoa(artist.CreationDate)), strings.ToLower(searchQuery)) {
+			results = append(results, artist)
+			uniqueArtists[artist.ID] = true
+		}
+		for _, member := range artist.Members {
+			if uniqueArtists[artist.ID] {
+				break // Skip if already added
+			}
+			if strings.Contains(strings.ToLower(member), strings.ToLower(searchQuery)) {
+				results = append(results, artist)
+				uniqueArtists[artist.ID] = true
+				break
+			}
+		}
+		for _, location := range artist.LocationsForArtist {
+			if uniqueArtists[artist.ID] {
+				break // Skip if already added
+			}
+			if strings.Contains(strings.ToLower(location), strings.ToLower(searchQuery)) {
+				results = append(results, artist)
+				uniqueArtists[artist.ID] = true
+				break
+			}
+		}
+	}
+
 	tmpl, err := template.ParseFiles("Templates/search.html")
 	if err != nil {
 		ErrorHandler(w, r, http.StatusInternalServerError, "")
 		fmt.Printf("err: %v\n", err)
 		return
 	}
+
 	tmpl.Execute(w, results)
-}
-
-func suggestionHandler(w http.ResponseWriter, r *http.Request) {
-	query := r.URL.Query().Get("query")
-	query = strings.ToLower(query)
-	var suggestions []Suggestion
-
-	for _, artist := range AllArtists {
-		if strings.Contains(strings.ToLower(artist.Name), query) {
-			suggestions = append(suggestions, Suggestion{Name: artist.Name, Type: "artist/band"})
-		}
-		for _, member := range artist.Members {
-			if strings.Contains(strings.ToLower(member), query) {
-				suggestions = append(suggestions, Suggestion{Name: member, Type: "member"})
-			}
-		}
-		for _, location := range artist.LocationsForArtist {
-			if strings.Contains(strings.ToLower(location), query) {
-				suggestions = append(suggestions, Suggestion{Name: location, Type: "location"})
-			}
-		}
-		if strings.Contains(strings.ToLower(artist.FirstAlbum), query) {
-			suggestions = append(suggestions, Suggestion{Name: artist.FirstAlbum, Type: "first album date"})
-		}
-		if strings.Contains(strconv.Itoa(artist.CreationDate), query) {
-			suggestions = append(suggestions, Suggestion{Name: strconv.Itoa(artist.CreationDate), Type: "creation date"})
-		}
-	}
-
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(suggestions)
 }
 
 func ExtractToStruct(link string, v interface{}) error {
@@ -208,15 +216,20 @@ func ErrorHandler(w http.ResponseWriter, r *http.Request, statusCode int, errM s
 	var errorMessage string
 	switch statusCode {
 	case http.StatusNotFound:
+		//404
 		errorMessage = "Page not found"
 	case http.StatusBadRequest:
+		//400
 		errorMessage = "Bad request"
 		if errM != "" {
+			//400 with extra message
 			errorMessage += ": " + errM
 		}
 	case http.StatusInternalServerError:
+		//500
 		errorMessage = "Internal server error"
 	case http.StatusMethodNotAllowed:
+		//405
 		errorMessage = "Method not allowed"
 	default:
 		errorMessage = "Unexpected error"
@@ -237,7 +250,7 @@ func ErrorHandler(w http.ResponseWriter, r *http.Request, statusCode int, errM s
 	tmpl.Execute(w, data)
 }
 
-func openBrowser(url string) error {
+func openbrowser(url string) error {
 	var cmd string
 	var args []string
 	switch runtime.GOOS {
@@ -246,7 +259,7 @@ func openBrowser(url string) error {
 		args = []string{"/c", "start"}
 	case "darwin":
 		cmd = "open"
-	default:
+	default: // "linux", "freebsd", "openbsd", "netbsd"
 		cmd = "xdg-open"
 	}
 	args = append(args, url)

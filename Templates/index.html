@@ -7,38 +7,37 @@
     <title>Groupie Tracker</title>
 </head>
 <body>
-    <header>Groupie Tracker</header>
-    <div class="search-container">
-        <form action="/search" method="GET">
-            <input type="text" id="searchBar" name="query" placeholder="Search..." oninput="showSuggestions(this.value)">
-            <button type="submit">Search</button>
+    <datalist id="Search">
+        <option value="hello">
+    </datalist>
+    <header>
+        Groupie Tracker
+    </header>
+    <div id="searchBar">
+        <form method="POST" action="/search">
+            <datalist id="suggestionsList">
+                {{range .}}
+                <option value="{{.Name}} -Name">
+                {{range .Members}}
+                <option value="{{.}} -Member">
+                {{end}}
+                {{range .LocationsForArtist}}
+                <option value="{{.}} -Location">
+                {{end}}
+                <option value="{{.FirstAlbum}} -First Album">
+                <option value="{{.CreationDate}} -Creation Date">
+                {{end}}
+            </datalist>
+            <input type="text" id="theArtist" name="theArtist" list="suggestionsList" placeholder="Search..." required>
+            <input type="submit" value="Search" id="searchicon">
+            
         </form>
-        <div id="suggestions"></div>
     </div>
     <main>
         {{range .}}
-        <div class="artist-container">
-            <a href="/view?id={{.ID}}">
-                <img src="{{.Image}}" alt="{{.Name}}">
-                <div class="artist-name">{{.Name}}</div>
-            </a>
-        </div>
+        <a href="/view?id={{.ID}}"><img src="{{.Image}}" alt="{{.Name}}" width="200" height="200"></a>
         {{end}}
     </main>
     <footer>Thank you</footer>
-    <script>
-        function showSuggestions(value) {
-            if (value.length == 0) {
-                document.getElementById("suggestions").innerHTML = "";
-                return;
-            }
-            fetch(`/suggestions?query=${value}`)
-                .then(response => response.json())
-                .then(data => {
-                    let suggestions = data.map(s => `<div>${s.Name} - ${s.Type}</div>`).join('');
-                    document.getElementById("suggestions").innerHTML = suggestions;
-                });
-        }
-    </script>
 </body>
 </html>

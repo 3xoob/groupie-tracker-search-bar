@@ -18,58 +18,39 @@ header {
     font-size: 24px;
 }
 
-.search-container {
-    width: 100%;
-    max-width: 600px;
-    margin: 20px;
-    position: relative;
-}
-
 #searchBar {
-    width: calc(100% - 120px); /* Adjusted width to accommodate the button */
-    padding: 10px;
-    border: 2px solid #ddd;
-    border-radius: 5px;
-    font-size: 16px;
-    display: inline-block;
+    margin: 20px 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
 }
 
-button {
+#searchBar form {
+    display: flex;
+    width: 80%;
+    max-width: 600px;
+}
+
+#searchBar input[type="text"] {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px 0 0 5px;
+    font-size: 16px;
+}
+
+#searchBar input[type="submit"] {
     padding: 10px 20px;
-    border: none;
+    border: 1px solid #ccc;
+    border-radius: 0 5px 5px 0;
     background-color: #333;
-    color: white;
+    color: #fff;
     cursor: pointer;
-    border-radius: 5px;
     font-size: 16px;
-    display: inline-block;
-    margin-left: 10px;
-    cursor: pointer;
-
 }
 
-button:hover {
+#searchBar input[type="submit"]:hover {
     background-color: #555;
-}
-
-#suggestions {
-    background-color: #fff;
-    border: 1px solid #ddd;
-    max-height: 200px;
-    overflow-y: auto;
-    position: absolute;
-    top: 40px;
-    width: calc(100% - 120px); /* Adjusted width to accommodate the button */
-    z-index: 1;
-}
-
-#suggestions div {
-    padding: 10px;
-    cursor: pointer;
-}
-
-#suggestions div:hover {
-    background-color: #f0f0f0;
 }
 
 main {
@@ -82,47 +63,28 @@ main {
     margin-top: 20px;
 }
 
-.artist-container {
-    background-color: white;
+main a {
     margin: 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    display: block;
     border: 1px solid #ddd;
     border-radius: 10px;
     overflow: hidden;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-    text-align: center;
-    max-width: 220px; /* Adjust the max-width of the container */
 }
 
-.artist-container img {
-    max-width: 100%; /* Set the max-width of the image to ensure it fits */
-    height: auto;
+main img {
+    width: 200px;
+    height: 200px;
     display: block;
     transition: opacity 0.3s ease;
 }
 
-.artist-container .artist-name {
-    display: inline-block;
-    color: black;
-    padding: 10px;
-    font-size: 16px; /* Adjusted font size */
-    font-weight: bold;
-    text-align: center;
-    background-color: #fff;
-    width: 100%;
-    white-space: normal; /* Allow text to wrap */
-    overflow: hidden;
-    text-overflow: ellipsis; /* Show ellipsis if text overflows */
-}
-
-.artist-container:hover {
+main a:hover {
     transform: scale(1.05);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
-.artist-container:hover img {
+main a:hover img {
     opacity: 0.9;
 }
 
@@ -135,10 +97,4 @@ footer {
     font-size: 16px;
     position: relative;
     bottom: 0;
-}
-
-@media (min-width: 400px) {
-    .artist-container {
-        max-width: 300px; /* Adjust the max-width for larger screens */
-    }
 }

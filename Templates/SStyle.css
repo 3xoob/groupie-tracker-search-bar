@@ -1,0 +1,124 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to right, gray, lightgray);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #333;
+    color: #fff;
+    width: 100%;
+    padding: 20px 0;
+    text-align: center;
+    font-size: 24px;
+}
+
+#searchBar {
+    margin: 20px 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+#searchBar form {
+    display: flex;
+    width: 80%;
+    max-width: 600px;
+}
+
+#searchBar input[type="text"] {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px 0 0 5px;
+    font-size: 16px;
+}
+
+#searchBar input[type="submit"] {
+    padding: 10px 20px;
+    border: 1px solid #ccc;
+    border-radius: 0 5px 5px 0;
+    background-color: #333;
+    color: #fff;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#searchBar input[type="submit"]:hover {
+    background-color: #555;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+main a {
+    margin: 10px;
+    display: block;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+main img {
+    width: 200px;
+    height: 200px;
+    display: block;
+    transition: opacity 0.3s ease;
+}
+
+main a:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+main a:hover img {
+    opacity: 0.9;
+}
+
+footer {
+    background-color: #333;
+    color: #fff;
+    width: 100%;
+    padding: 10px 0;
+    text-align: center;
+    font-size: 16px;
+    position: relative;
+    bottom: 0;
+}
+
+#BackButton {
+    color: white;
+    border: 2px solid #ffffff;
+    padding: 8px 16px;
+    font-size: 15px;
+    transition: box-shadow 0.2s ease-in-out;
+    text-decoration: underline ;
+    font-weight: bold;
+    background-color:  black;
+    display: inline-block;
+    text-align: center;
+    border-radius: 20px;
+    border: none; 
+    cursor: pointer;
+    width: 200px;
+    height: 50px;
+    margin-bottom: 10px;
+}
+
+#BackButton:hover {
+    background: radial-gradient(black ,rgba(6, 6, 6, 0.2) 80%);
+    box-shadow: 0 0 10px white;
+}
