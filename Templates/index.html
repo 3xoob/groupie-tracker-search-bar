@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./Templates/index.css">
+    <link rel="stylesheet" href="../Style/SStyle.css">
     <title>Groupie Tracker</title>
 </head>
 <body>
@@ -16,16 +16,20 @@
     <div id="searchBar">
         <form method="POST" action="/search">
             <datalist id="suggestionsList">
-                {{range .}}
-                <option value="{{.Name}} -Name">
+                {{range .Artists}}
+                <option value="{{.Name}} -artist/band">
                 {{range .Members}}
                 <option value="{{.}} -Member">
                 {{end}}
-                {{range .LocationsForArtist}}
+                {{end}}
+                {{range .SearchLocations}}
                 <option value="{{.}} -Location">
                 {{end}}
-                <option value="{{.FirstAlbum}} -First Album">
-                <option value="{{.CreationDate}} -Creation Date">
+                {{range .SearchFirstAlbum}}
+                <option value="{{.}} -First Album">
+                {{end}}
+                {{range .SearchCreationDate}}
+                <option value="{{.}} -Creation Date">
                 {{end}}
             </datalist>
             <input type="text" id="theArtist" name="theArtist" list="suggestionsList" placeholder="Search..." required>
@@ -34,7 +38,7 @@
         </form>
     </div>
     <main>
-        {{range .}}
+        {{range .Artists}}
         <a href="/view?id={{.ID}}"><img src="{{.Image}}" alt="{{.Name}}" width="200" height="200"></a>
         {{end}}
     </main>

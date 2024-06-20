@@ -1,44 +1,59 @@
-# Ascii Art Web Stylize
+# Groupie Tracker Search Bar
 
 ## Description
-Ascii Art Web is a web application designed to enable users to craft ASCII art employing various banners (STANDARD, SHADOW, and THINKERTOY). Implemented in Go, the server furnishes a straightforward and interactive graphical user interface (GUI) for generating and showcasing ASCII art. Leveraging CSS, the application's homepage and error pages are elegantly styled, ensuring a seamless and visually appealing user experience. Whether crafting captivating designs or navigating the interface, Ascii Art Web offers users a platform where artistry meets simplicity.
+Groupie Tracker is a web application designed to display information about various artists, their locations, concert dates, and relations. Implemented in Go, the server provides a simple and interactive graphical user interface (GUI) to browse and view detailed information about different artists. Utilizing HTML templates and CSS, the application ensures a seamless and visually appealing user experience. Whether viewing artist details or navigating through the site, Groupie Trackers offers users a platform where information meets elegance.
 
 ## Authors
 - Ali (aabdulhu)
 - Sayed Ali (sayedalawi)
 - Yusuf (yrahma)
 
+## Features
+- Displays a list of artists with details such as image, members, creation date, and first album.
+- Allows viewing detailed information about each artist.
+- Implements a search functionality to find artists based on name, members, locations, first album date, and creation date.
+- Provides typing suggestions in the search bar for a better user experience.
+
 ## Usage: How to Run
 1. Clone the repository:
    git clone (repository_url)
 2. Navigate to the repository
-   cd ascii-art-web-stylize
+   cd groupie-tracker
 3. Run the code
    go run main.go
    The website will run right away
-   
-
 
 ## Implementation Details: Algorithm
-The implementation of server-side logic for generating ASCII art is implemented using Go. Below is a broad overview of the algorithm employed:
+The implementation of server-side logic for displaying artist information is implemented using Go. Below is a broad overview of the algorithm employed:
 
 1. HTTP Endpoints:
    * GET /:
-      - Renders the main page containing a form for text input and banner selection.
-   * POST /ascii-art:
-      - Manages form submission, validates input, and generates ASCII art based on the chosen banner.
+      - Renders the main page containing a list of artists.on.
+   * GET /view?id={id}:
+      - Displays detailed information about a specific artist based on the provided ID.
+   * POST /search
+     - Handles search queries for artists by name, members, locations, first album date, and creation date.
 
-2. Text Processing:
-   - Manages newline characters to ensure proper line breaks in the ASCII art.
+2. Data Extraction:
+   - Extracts data from the Groupie Trackers API and populates the structs for artists, locations, dates, and relations.
 
-3. Font Selection:
-   - Accesses the chosen font file (e.g., Fonts/standard.txt) to fetch ASCII characters.
+3. Template Rendering:
+   - Uses HTML templates to render the main page, artist details, and error pages.
+   - Handles error scenarios gracefully by displaying appropriate messages (404, 400, 500, 405).
 
-4. ASCII Art Generation:
-   - Matches ASCII characters to their respective lines in the selected font.
-   - Generates the final ASCII art by amalgamating lines for each character in the input text.
+4. Error Handling:
+   - Provides suitable HTTP status codes for various scenarios (OK, Not Found, Bad Request, Internal Server Error, Method Not Allowed).
 
-5. Error Handling:
-   - Provides appropriate HTTP status codes for various scenarios (OK, Not Found, Bad Request, Internal Server Error).
+5. Utility Functions:
+   - OpenBrowser: Automatically opens the default web browser to the application's URL.
+   - ExtractToStruct: Fetches and unmarshals JSON data from the provided API URLs into the corresponding Go structs.
 
-Additionally, CSS was employed to design the visual style of the pages, ensuring a cohesive and visually appealing user interface for an enhanced user experience.
+## Directory Structure
+   - main.go: The main Go file containing the server implementation.
+   - Templates/: Directory containing HTML templates for the main page, artist details page, search page, and error pages.
+   - Style/: Directory containing CSS files for the main page, artist details page, search page, and error pages.
+   - Functions/: Includes Go files with functions used in the application logic.
+
+
+## Dependencies
+   - Go programming language
